@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
+import { CASE1, countUnfilledPosts } from '../case';
 import { PlaceholderPanel } from '../components/PlaceholderPanel';
 
 export function OfficeHubScreen() {
+  const unfilledPosts = countUnfilledPosts(CASE1);
+
   return (
     <PlaceholderPanel
       title="Office hub"
@@ -9,13 +12,15 @@ export function OfficeHubScreen() {
     >
       <div className="hub-grid">
         <section className="hub-card">
-          <h2>Case 1 — placeholder</h2>
+          <h2>{CASE1.meta.title}</h2>
           <p>
-            Target: <strong>@AtlasPips</strong> (working handle). US-coded crypto/forex
-            signal seller. Ground truth: fake guru.
+            Target: <strong>{CASE1.meta.targetHandle}</strong> ({CASE1.meta.targetDisplayName}
+            ). Platform: {CASE1.meta.platformName}. Ground truth: fake guru.
           </p>
           <p className="muted">
-            Content and scoring data come next. This screen is the navigation spine.
+            {unfilledPosts > 0
+              ? `${unfilledPosts} post slots awaiting your copy in src/case/case1/posts.ts.`
+              : 'All post slots have copy — ready for feed UI.'}
           </p>
           <div className="hub-actions">
             <Link className="button button--primary" to="/brief">
@@ -34,6 +39,10 @@ export function OfficeHubScreen() {
             <li>Link contradictions on the board</li>
             <li>File verdict + charge sheet → debrief</li>
           </ol>
+          <p className="muted">
+            Burner alt <strong>@GulfstreamRoutine</strong> is not in the brief — find it in the
+            feed.
+          </p>
         </section>
       </div>
     </PlaceholderPanel>

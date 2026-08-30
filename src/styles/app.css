@@ -203,12 +203,22 @@ a {
   color: var(--text-muted);
 }
 
+.brief-subject {
+  margin: 0 0 0.75rem;
+}
+
 .brief-quote {
   margin: 0;
   padding: 0.9rem 1rem;
   border-left: 3px solid var(--accent);
   background: #151515;
   color: var(--text);
+  white-space: pre-wrap;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
 }
 
 .account-tabs {
