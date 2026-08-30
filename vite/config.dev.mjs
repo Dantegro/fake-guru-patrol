@@ -1,17 +1,10 @@
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-    base: './',
-    build: {
-        rollupOptions: {
-            output: {
-                manualChunks: {
-                    phaser: ['phaser']
-                }
-            }
-        },
-    },
-    server: {
-        port: 8080
-    }
+  plugins: [react()],
+  base: './',
+  server: {
+    port: 8080,
+  },
 });
