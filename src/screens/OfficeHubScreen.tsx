@@ -1,26 +1,23 @@
 import { Link } from 'react-router-dom';
-import { CASE1, countUnfilledPosts } from '../case';
+import { CASE1 } from '../case';
 import { PlaceholderPanel } from '../components/PlaceholderPanel';
 
 export function OfficeHubScreen() {
-  const unfilledPosts = countUnfilledPosts(CASE1);
-
   return (
     <PlaceholderPanel
       title="Office hub"
-      subtitle="Start a case, move between investigation surfaces, and file when the board is ready."
+      subtitle="Keystone Integrity Group · junior contractor desk"
     >
       <div className="hub-grid">
         <section className="hub-card">
           <h2>{CASE1.meta.title}</h2>
           <p>
-            Target: <strong>{CASE1.meta.targetHandle}</strong> ({CASE1.meta.targetDisplayName}
-            ). Platform: {CASE1.meta.platformName}. Ground truth: fake guru.
+            Target: {CASE1.meta.targetHandle} ({CASE1.meta.targetDisplayName}) on{' '}
+            {CASE1.meta.platformName}.
           </p>
           <p className="muted">
-            {unfilledPosts > 0
-              ? `${unfilledPosts} post slots awaiting your copy in src/case/case1/posts.ts.`
-              : 'All post slots have copy — ready for feed UI.'}
+            Read Cole’s brief, then work the public footprint. File when the board meets the
+            gate.
           </p>
           <div className="hub-actions">
             <Link className="button button--primary" to="/brief">
@@ -33,16 +30,12 @@ export function OfficeHubScreen() {
         </section>
 
         <section className="hub-card">
-          <h2>Investigation loop</h2>
+          <h2>This case</h2>
           <ol className="hub-steps">
-            <li>Brief → browse fake social → pin evidence</li>
+            <li>Brief → Chirp → pin what you can use</li>
             <li>Link contradictions on the board</li>
-            <li>File verdict + charge sheet → debrief</li>
+            <li>File Fake / Not fake + charge sheet</li>
           </ol>
-          <p className="muted">
-            Burner alt <strong>@GulfstreamRoutine</strong> is not in the brief — find it in the
-            feed.
-          </p>
         </section>
       </div>
     </PlaceholderPanel>

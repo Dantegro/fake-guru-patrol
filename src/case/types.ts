@@ -53,10 +53,13 @@ export type BriefClaim = {
   summary: string;
 };
 
+export type PinSurface = 'body' | 'image' | 'image-meta' | 'brief';
+
 export type RequiredPin = {
   id: string;
   label: string;
   description: string;
+  surface: PinSurface;
   sourcePostId?: string;
   contradictionGroup?: 'timestamp' | 'pnl-edit' | 'shared-photo';
 };

@@ -1,21 +1,23 @@
+import { CASE1 } from '../case';
+import { EvidenceBoard } from '../components/EvidenceBoard';
 import { PlaceholderPanel } from '../components/PlaceholderPanel';
+import { useInvestigation } from '../investigation/InvestigationContext';
 
 export function EvidenceBoardScreen() {
+  const { validLinkCount, requiredPinnedCount, pinThreshold, linkingPinId } =
+    useInvestigation();
+
   return (
     <PlaceholderPanel
       title="Evidence board"
-      subtitle="Pin quotes, screenshots, and timestamps; draw links between contradicting pins."
+      subtitle="Drag pins. Click one, then another, to draw a link."
     >
-      <div className="stub-panel board-stub">
-        <div className="board-canvas" aria-label="Evidence board canvas (stub)">
-          <p>Board canvas — pins and contradiction links will render here.</p>
-        </div>
-        <ul className="stub-list">
-          <li>Pin from social feed or case file</li>
-          <li>Draw at least one valid contradiction link to unlock filing</li>
-          <li>60% of required pins unlocks the verdict screen</li>
-        </ul>
-      </div>
+      <p className="muted">
+        {requiredPinnedCount}/{pinThreshold} required pins · {validLinkCount}/
+        {CASE1.meta.filingGate.minimumContradictionLinks} contradiction
+        {linkingPinId ? ' · pick a second pin' : ''}
+      </p>
+      <EvidenceBoard />
     </PlaceholderPanel>
   );
 }

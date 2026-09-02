@@ -1,10 +1,14 @@
-import { CASE1, countUnfilledPosts, getFilingPinThreshold } from '../case';
+import { Link } from 'react-router-dom';
+import { CASE1 } from '../case';
 import { PlaceholderPanel } from '../components/PlaceholderPanel';
+import { PinTarget } from '../components/PinTarget';
+import { useInvestigation } from '../investigation/InvestigationContext';
+
+const BRIEF_WIN_RATE_PIN = 'pin-brief-win-rate';
 
 export function BossBriefScreen() {
   const { brief, meta } = CASE1;
-  const pinThreshold = getFilingPinThreshold(CASE1);
-  const unfilledPosts = countUnfilledPosts(CASE1);
+  const { isPinned, togglePin, filed } = useInvestigation();
 
   return (
     <PlaceholderPanel
@@ -16,39 +20,48 @@ export function BossBriefScreen() {
         <p className="brief-subject">
           <strong>Subject:</strong> {brief.subject}
         </p>
-        <blockquote className="brief-quote">
-          {brief.body.split('\n').map((line, index) => (
-            <span key={index}>
-              {line}
-              {index < brief.body.split('\n').length - 1 ? <br /> : null}
-            </span>
-          ))}
-        </blockquote>
+        <blockquote className="brief-quote">{brief.body}</blockquote>
 
         <p className="stub-label">Enforcement meaning</p>
         <p className="muted">{brief.enforcementMeaning}</p>
 
-        <p className="stub-label">Charge sheet claims (from brief)</p>
-        <ul className="stub-list">
-          {brief.claims.map((claim) => (
-            <li key={claim.id}>
-              <strong>{claim.label}</strong> — {claim.summary}
-            </li>
-          ))}
+        <p className="stub-label">Headline claims</p>
+        <ul className="claim-pin-list">
+          {brief.claims.map((claim) => {
+            const isWinRate = claim.id === 'claim-94-win-rate';
+            const row = (
+              <>
+                <strong>{claim.label}</strong> — {claim.summary}
+              </>
+            );
+            return (
+              <li key={claim.id}>
+                {isWinRate ? (
+                  <PinTarget
+                    pinId={BRIEF_WIN_RATE_PIN}
+                    surface="brief"
+                    pinned={isPinned(BRIEF_WIN_RATE_PIN)}
+                    disabled={filed}
+                    onPin={togglePin}
+                  >
+                    <span>{row}</span>
+                  </PinTarget>
+                ) : (
+                  row
+                )}
+              </li>
+            );
+          })}
         </ul>
 
-        <p className="stub-label">Case data status</p>
-        <ul className="stub-list">
-          <li>
-            Filing gate: {pinThreshold} of {CASE1.requiredPins.length} required pins (
-            {meta.filingGate.requiredPinPercent}%) +{' '}
-            {meta.filingGate.minimumContradictionLinks} contradiction link
-          </li>
-          <li>
-            Post copy: {unfilledPosts} of {CASE1.posts.length} slots still need your text in{' '}
-            <code>src/case/case1/posts.ts</code>
-          </li>
-        </ul>
+        <div className="hub-actions">
+          <Link className="button button--primary" to="/social">
+            Open {CASE1.meta.platformName}
+          </Link>
+          <Link className="button" to="/case-file">
+            Case file
+          </Link>
+        </div>
       </div>
     </PlaceholderPanel>
   );
