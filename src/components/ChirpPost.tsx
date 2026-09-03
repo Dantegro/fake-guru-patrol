@@ -7,6 +7,7 @@ import {
   type PostSlot,
   type SocialAccount,
 } from '../case';
+import { Avatar } from './Avatar';
 import { PinTarget } from './PinTarget';
 import { useInvestigation } from '../investigation/InvestigationContext';
 
@@ -57,101 +58,106 @@ export function ChirpPost({ post }: ChirpPostProps) {
 
   return (
     <article className="chirp-post">
-      <header className="chirp-post-head">
-        <button
-          type="button"
-          className="chirp-handle"
-          onClick={() => openAccount(author.id)}
-        >
-          <span className="chirp-name">{author.displayName}</span>
-          <span className="chirp-at">{author.handle}</span>
-        </button>
-        <time className="chirp-time">{formatGameTime(post.publishedAt)}</time>
-      </header>
+      <Avatar name={author.displayName} seed={author.handle} size="sm" />
+      <div className="chirp-main">
+        <header className="chirp-post-head">
+          <button
+            type="button"
+            className="chirp-handle"
+            onClick={() => openAccount(author.id)}
+          >
+            <span className="chirp-name">{author.displayName}</span>
+            <span className="chirp-at">{author.handle}</span>
+          </button>
+          <time className="chirp-time">{formatGameTime(post.publishedAt)}</time>
+        </header>
 
-      {replyAuthor ? (
-        <p className="chirp-reply-to">Replying to {replyAuthor.handle}</p>
-      ) : null}
+        {replyAuthor ? (
+          <p className="chirp-reply-to">↳ {replyAuthor.handle}</p>
+        ) : null}
 
-      {flavorBodyId ? (
-        <PinTarget
-          pinId={flavorBodyId}
-          surface="body"
-          pinned={isPinned(flavorBodyId)}
-          disabled={filed}
-          onPin={togglePin}
-        >
-          <p className="chirp-body">{post.body}</p>
-        </PinTarget>
-      ) : (
-        bodyPins.map((pinId) => (
+        {flavorBodyId ? (
           <PinTarget
-            key={pinId}
-            pinId={pinId}
+            pinId={flavorBodyId}
             surface="body"
-            pinned={isPinned(pinId)}
+            pinned={isPinned(flavorBodyId)}
             disabled={filed}
             onPin={togglePin}
           >
             <p className="chirp-body">{post.body}</p>
           </PinTarget>
-        ))
-      )}
-
-      {image ? (
-        imagePins.length > 0 ? (
-          imagePins.map((pinId) => (
+        ) : (
+          bodyPins.map((pinId) => (
             <PinTarget
               key={pinId}
               pinId={pinId}
-              surface="image"
+              surface="body"
               pinned={isPinned(pinId)}
               disabled={filed}
               onPin={togglePin}
             >
-              <img className="chirp-image" src={image.src} alt={image.alt} />
+              <p className="chirp-body">{post.body}</p>
             </PinTarget>
           ))
-        ) : (
-          <img className="chirp-image" src={image.src} alt={image.alt} />
-        )
-      ) : null}
+        )}
 
-      {metaVisible && imageMeta ? (
-        metaPins.length > 0 ? (
-          metaPins.map((pinId) => (
-            <PinTarget
-              key={pinId}
-              pinId={pinId}
-              surface="image-meta"
-              pinned={isPinned(pinId)}
-              disabled={filed}
-              onPin={togglePin}
+        {image ? (
+          imagePins.length > 0 ? (
+            imagePins.map((pinId) => (
+              <PinTarget
+                key={pinId}
+                pinId={pinId}
+                surface="image"
+                pinned={isPinned(pinId)}
+                disabled={filed}
+                onPin={togglePin}
+              >
+                <img className="chirp-image" src={image.src} alt={image.alt} />
+              </PinTarget>
+            ))
+          ) : (
+            <img className="chirp-image" src={image.src} alt={image.alt} />
+          )
+        ) : null}
+
+        {metaVisible && imageMeta ? (
+          metaPins.length > 0 ? (
+            metaPins.map((pinId) => (
+              <PinTarget
+                key={pinId}
+                pinId={pinId}
+                surface="image-meta"
+                pinned={isPinned(pinId)}
+                disabled={filed}
+                onPin={togglePin}
+              >
+                <p className="chirp-meta">
+                  Capture · {imageMeta.deviceLabel} · {formatGameTime(imageMeta.capturedAt)}
+                </p>
+              </PinTarget>
+            ))
+          ) : (
+            <p className="chirp-meta">
+              Capture · {imageMeta.deviceLabel} · {formatGameTime(imageMeta.capturedAt)}
+            </p>
+          )
+        ) : null}
+
+        {quoted && quotedAuthor ? (
+          isPostVisible(quoted, clock) ? (
+            <button
+              type="button"
+              className="chirp-quote"
+              onClick={() => openAccount(quotedAuthor.id)}
             >
-              <p className="chirp-meta">
-                {imageMeta.deviceLabel} · file time {formatGameTime(imageMeta.capturedAt)}
-              </p>
-            </PinTarget>
-          ))
-        ) : (
-          <p className="chirp-meta">
-            {imageMeta.deviceLabel} · file time {formatGameTime(imageMeta.capturedAt)}
-          </p>
-        )
-      ) : null}
-
-      {quoted && quotedAuthor && isPostVisible(quoted, clock) ? (
-        <button
-          type="button"
-          className="chirp-quote"
-          onClick={() => openAccount(quotedAuthor.id)}
-        >
-          <span className="chirp-at">{quotedAuthor.handle}</span>
-          <span className="chirp-quote-body">{quoted.body}</span>
-        </button>
-      ) : quoted && quotedAuthor ? (
-        <p className="muted">Quoted post is not visible yet.</p>
-      ) : null}
+              <span className="chirp-at">{quotedAuthor.handle}</span>
+              <span className="chirp-quote-body">{quoted.body}</span>
+            </button>
+          ) : (
+            <p className="muted">Not up yet.</p>
+          )
+        ) : null}
+      </div>
     </article>
   );
 }

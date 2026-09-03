@@ -11,10 +11,16 @@ export function AppLayout() {
       <header className="app-header">
         <div className="app-brand">
           <p className="app-eyebrow">Guru Patrol</p>
-          <h1 className="app-title">Market Integrity Desk</h1>
-          <p className="app-meters" title="Fired at 0 trust: full career wipe">
-            ${money} · trust {trust} · {formatGameTime(clock)}
-          </p>
+          <span className="app-meters">
+            <span className="meter-cash">${money}</span>
+            <span className="meter-trust" title="0 trust is a career wipe">
+              <span className="meter-trust-label">Trust</span>
+              <span className="trust-track">
+                <span className="trust-fill" style={{ width: `${trust}%` }} />
+              </span>
+            </span>
+            <time className="meter-clock">{formatGameTime(clock)}</time>
+          </span>
         </div>
         <nav className="app-nav" aria-label="Investigation screens">
           {NAV_ITEMS.map((item) => (
@@ -37,9 +43,7 @@ export function AppLayout() {
       </main>
 
       <footer className="app-footer">
-        <p>
-          Fiction and satire only. Not financial, legal, or enforcement advice.
-        </p>
+        <p>Fiction and satire. Not advice.</p>
       </footer>
     </div>
   );

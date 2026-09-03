@@ -34,16 +34,13 @@ export type PostSlot = {
   accountId: SocialAccountId;
   publishedAt: GameDayTime;
   kind: PostKind;
-  /** Player-visible post body. Leave empty until authored. */
   body: string;
   imageId?: string;
   replyToPostId?: string;
   quotePostId?: string;
-  /** Pins the player should be able to create from this post. */
   pinIds: string[];
-  /** Authoring notes — not shown in-game. */
+  /** Authoring notes, not shown in-game. */
   authorNotes: string;
-  /** If set, post appears only after the game clock reaches this time. */
   appearsAt?: GameDayTime;
 };
 

@@ -2,7 +2,7 @@ import type { GameDayTime, PostSlot } from './types';
 
 export const CASE_START_CLOCK: GameDayTime = { day: 1, hour: 10, minute: 0 };
 
-export function timeToMinutes(time: GameDayTime): number {
+function timeToMinutes(time: GameDayTime): number {
   return time.day * 24 * 60 + time.hour * 60 + time.minute;
 }
 
@@ -10,11 +10,11 @@ export function compareGameTime(a: GameDayTime, b: GameDayTime): number {
   return timeToMinutes(a) - timeToMinutes(b);
 }
 
-export function isTimeReached(clock: GameDayTime, when: GameDayTime): boolean {
+function isTimeReached(clock: GameDayTime, when: GameDayTime): boolean {
   return compareGameTime(clock, when) >= 0;
 }
 
-export function padClock(value: number): string {
+function padClock(value: number): string {
   return String(value).padStart(2, '0');
 }
 
@@ -34,7 +34,7 @@ export function isPostVisible(post: PostSlot, clock: GameDayTime): boolean {
   return isTimeReached(clock, post.appearsAt);
 }
 
-export function nextScheduledTime(
+function nextScheduledTime(
   posts: readonly PostSlot[],
   clock: GameDayTime,
 ): GameDayTime | null {
@@ -56,7 +56,7 @@ export function nextScheduledTime(
 export function skipClock(clock: GameDayTime, posts: readonly PostSlot[]): GameDayTime {
   const next = nextScheduledTime(posts, clock);
   if (next) {
-    return { ...next };
+    return next;
   }
   const minutes = timeToMinutes(clock) + 60;
   const day = Math.floor(minutes / (24 * 60));

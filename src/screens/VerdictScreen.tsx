@@ -1,8 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { CASE1 } from '../case';
-import { PlaceholderPanel } from '../components/PlaceholderPanel';
+import { FilingMeters } from '../components/FilingMeters';
 import { useInvestigation } from '../investigation/InvestigationContext';
-import type { ClaimMark } from '../investigation/score';
 
 export function VerdictScreen() {
   const navigate = useNavigate();
@@ -14,85 +13,70 @@ export function VerdictScreen() {
     canFile,
     filed,
     fileCase,
-    requiredPinnedCount,
-    pinThreshold,
-    validLinkCount,
   } = useInvestigation();
 
-  const missing: string[] = [];
-  if (requiredPinnedCount < pinThreshold) {
-    missing.push(
-      `${requiredPinnedCount} / ${pinThreshold} required pins`,
-    );
-  }
-  if (validLinkCount < CASE1.meta.filingGate.minimumContradictionLinks) {
-    missing.push(
-      `${validLinkCount} / ${CASE1.meta.filingGate.minimumContradictionLinks} contradiction link`,
-    );
-  }
-
   return (
-    <PlaceholderPanel
-      title="Verdict"
-      subtitle="Call it. Then mark the brief claims. Skip is incomplete, not wrong."
-    >
-      <fieldset className="verdict-fieldset" disabled={filed}>
-        <legend>Binary verdict</legend>
-        <label className="radio-row">
-          <input
-            type="radio"
-            name="verdict"
-            value="fake"
-            checked={binaryVerdict === 'fake'}
-            onChange={() => setBinaryVerdict('fake')}
-          />
+    <section className="screen">
+      <p className="stub-label">Your call</p>
+      <div className="verdict-binary" role="radiogroup" aria-label="Verdict">
+        <button
+          type="button"
+          className={
+            binaryVerdict === 'fake'
+              ? 'verdict-card verdict-card--fake verdict-card--on'
+              : 'verdict-card verdict-card--fake'
+          }
+          disabled={filed}
+          onClick={() => setBinaryVerdict('fake')}
+        >
           Fake guru
-        </label>
-        <label className="radio-row">
-          <input
-            type="radio"
-            name="verdict"
-            value="not-fake"
-            checked={binaryVerdict === 'not-fake'}
-            onChange={() => setBinaryVerdict('not-fake')}
-          />
-          Not a fake guru
-        </label>
-      </fieldset>
+        </button>
+        <button
+          type="button"
+          className={
+            binaryVerdict === 'not-fake'
+              ? 'verdict-card verdict-card--clean verdict-card--on'
+              : 'verdict-card verdict-card--clean'
+          }
+          disabled={filed}
+          onClick={() => setBinaryVerdict('not-fake')}
+        >
+          Not fake
+        </button>
+      </div>
 
+      <p className="stub-label">Charge sheet</p>
       <div className="charge-sheet">
-        <p className="stub-label">Charge sheet</p>
         {CASE1.brief.claims.map((claim) => {
           const mark = claimMarks[claim.id] ?? 'skip';
           return (
-            <fieldset key={claim.id} className="verdict-fieldset" disabled={filed}>
-              <legend>{claim.label}</legend>
-              <p className="muted">{claim.summary}</p>
+            <div key={claim.id} className="charge-row">
+              <span className="charge-label" title={claim.summary}>
+                {claim.label}
+              </span>
               <div className="claim-marks">
-                {(['true', 'false', 'skip'] as const).map((option: ClaimMark) => (
-                  <label key={option} className="radio-row">
-                    <input
-                      type="radio"
-                      name={`claim-${claim.id}`}
-                      value={option}
-                      checked={mark === option}
-                      onChange={() => setClaimMark(claim.id, option)}
-                    />
+                {(['true', 'false', 'skip'] as const).map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={
+                      mark === option ? 'mark-btn mark-btn--on' : 'mark-btn'
+                    }
+                    disabled={filed}
+                    onClick={() => setClaimMark(claim.id, option)}
+                  >
                     {option === 'true' ? 'True' : option === 'false' ? 'False' : 'Skip'}
-                  </label>
+                  </button>
                 ))}
               </div>
-            </fieldset>
+            </div>
           );
         })}
       </div>
 
-      {!canFile && !filed ? (
-        <p className="muted">Need {missing.join(' and ')} before you can file.</p>
-      ) : null}
-
-      {canFile && binaryVerdict === null && !filed ? (
-        <p className="muted">Pick Fake or Not fake.</p>
+      <FilingMeters />
+      {binaryVerdict === null && !filed ? (
+        <p className="muted file-need">Pick Fake or Not fake.</p>
       ) : null}
 
       <div className="hub-actions">
@@ -100,6 +84,15 @@ export function VerdictScreen() {
           type="button"
           className="button button--primary"
           disabled={!canFile || binaryVerdict === null || filed}
+          title={
+            filed
+              ? 'Already filed'
+              : !canFile
+                ? 'Need enough pins and one contradiction link'
+                : binaryVerdict === null
+                  ? 'Pick Fake or Not fake'
+                  : 'Send the recommendation'
+          }
           onClick={() => {
             if (fileCase()) {
               navigate('/debrief');
@@ -109,6 +102,6 @@ export function VerdictScreen() {
           File recommendation
         </button>
       </div>
-    </PlaceholderPanel>
+    </section>
   );
 }

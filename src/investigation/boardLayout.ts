@@ -44,6 +44,24 @@ export function pinLabel(pinId: string): string {
   return pinId;
 }
 
+export function pinImageSrc(pinId: string): string | null {
+  let postId: string | undefined;
+  const required = CASE1.requiredPins.find((pin) => pin.id === pinId);
+  if (required?.sourcePostId) {
+    postId = required.sourcePostId;
+  } else if (pinId.startsWith('flavor:')) {
+    postId = pinId.slice('flavor:'.length);
+  }
+  if (!postId) {
+    return null;
+  }
+  const post = CASE1.posts.find((entry) => entry.id === postId);
+  if (!post?.imageId) {
+    return null;
+  }
+  return CASE1.images.find((entry) => entry.id === post.imageId)?.src ?? null;
+}
+
 export function pinDetail(pinId: string): string | null {
   const required = CASE1.requiredPins.find((pin) => pin.id === pinId);
   if (required?.sourcePostId) {

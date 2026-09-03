@@ -1,17 +1,16 @@
 import { Link } from 'react-router-dom';
 import { CASE1 } from '../case';
-import { PlaceholderPanel } from '../components/PlaceholderPanel';
 import { useInvestigation } from '../investigation/InvestigationContext';
 import { signedNumber } from '../investigation/score';
 
 function claimMarkLabel(mark: 'true' | 'false' | 'skip'): string {
   switch (mark) {
     case 'true':
-      return 'true';
+      return 'True';
     case 'false':
-      return 'false';
+      return 'False';
     case 'skip':
-      return 'skipped';
+      return 'Skip';
     default: {
       const _exhaustive: never = mark;
       return _exhaustive;
@@ -25,101 +24,108 @@ export function DebriefScreen() {
 
   if (!filed || !lastScore || binaryVerdict === null) {
     return (
-      <PlaceholderPanel
-        title="Debrief"
-        subtitle="Cole scores the report after you file."
-      >
-        <p className="muted">
-          Nothing filed.{' '}
+      <section className="screen">
+        <p className="empty-hint">
           <Link className="text-button" to="/verdict">
-            Verdict
+            File a verdict first
           </Link>
+          <span className="muted"> — score lands here after you file.</span>
         </p>
-      </PlaceholderPanel>
+      </section>
     );
   }
 
   const { groundTruth } = CASE1;
   let bossLine: string;
   if (lastScore.letScammerWalk) {
-    bossLine =
-      'I am in the doorway. You called him clean. He is not. Trust takes the hit. Pay less than if you had gone after an innocent.';
+    bossLine = 'You called him clean. He is not. I am in the doorway.';
   } else if (lastScore.falseEnforcement) {
-    bossLine =
-      'You recommended action on a clean target. That is the expensive one. Pay and trust both drop.';
+    bossLine = 'You moved on a clean target. That is the expensive one.';
   } else if (lastScore.wrongClaims > 0) {
-    bossLine = `Fake is the right call. Charge sheet still has ${lastScore.wrongClaims} wrong mark${lastScore.wrongClaims === 1 ? '' : 's'}. I read those.`;
+    bossLine = `Fake is right. Charge sheet still has ${lastScore.wrongClaims} wrong.`;
   } else if (lastScore.thinBoard) {
-    bossLine =
-      'Right call. Board was thin. You get paid. You do not get the full bonus.';
+    bossLine = 'Right call. Board was thin. No full bonus.';
   } else if (lastScore.skippedClaims > 0) {
-    bossLine = `Right call. ${lastScore.skippedClaims} claim${lastScore.skippedClaims === 1 ? '' : 's'} skipped. Incomplete, not wrong.`;
+    bossLine = `Right call. ${lastScore.skippedClaims} left blank.`;
   } else {
-    bossLine = 'Right call. Charge sheet is clean. Go get coffee.';
+    bossLine = 'Right call. Clean sheet. Coffee.';
   }
 
   return (
-    <PlaceholderPanel title="Debrief" subtitle={CASE1.brief.bossName}>
-      <div className="stub-panel">
+    <section className="screen debrief">
+      <blockquote className="boss-bubble">
         <p>{bossLine}</p>
-        <table className="score-table">
-          <thead>
-            <tr>
-              <th>Line</th>
-              <th>Pay</th>
-              <th>Trust</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lastScore.lines.map((line) => (
-              <tr key={line.id}>
-                <td>{line.label}</td>
-                <td>{signedNumber(line.money)}</td>
-                <td>{line.trust === 0 ? '0' : signedNumber(line.trust)}</td>
-              </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr>
-              <td>Total</td>
-              <td>{signedNumber(lastScore.moneyDelta)}</td>
-              <td>{signedNumber(lastScore.trustDelta)}</td>
-            </tr>
-          </tfoot>
-        </table>
-        <p className="muted">
-          On the books: ${money} · trust {trust}
-          {trust === 0 ? ' · 0 trust is a wipe. Not wired this case.' : ''}
-        </p>
+        <footer>{CASE1.brief.bossName}</footer>
+      </blockquote>
+
+      <div className="stat-tiles">
+        <div className="stat-tile">
+          <p className="stat-tile-k">Win rate</p>
+          <p className="stat-tile-v">{groundTruth.stats.actualWinRatePercent}%</p>
+        </div>
+        <div className="stat-tile">
+          <p className="stat-tile-k">Reused shots</p>
+          <p className="stat-tile-v">{groundTruth.stats.recycledAssetCount}</p>
+        </div>
+        <div className="stat-tile">
+          <p className="stat-tile-k">Alt account</p>
+          <p className="stat-tile-v">{groundTruth.stats.altAccountHandle}</p>
+        </div>
+        <div className="stat-tile">
+          <p className="stat-tile-k">Truth</p>
+          <p className="stat-tile-v">
+            {groundTruth.verdict === 'fake' ? 'Fake' : 'Not fake'}
+          </p>
+        </div>
       </div>
 
-      <div className="stub-panel">
-        <p className="stub-label">What we actually have</p>
-        <ul className="stub-list">
-          <li>Win rate on the book: {groundTruth.stats.actualWinRatePercent}%</li>
-          <li>Recycled assets: {groundTruth.stats.recycledAssetCount}</li>
-          <li>Alt: {groundTruth.stats.altAccountHandle}</li>
-          <li>
-            Truth: {groundTruth.verdict === 'fake' ? 'Fake guru' : 'Not a fake guru'}
-          </li>
-        </ul>
-      </div>
+      <table className="score-table">
+        <thead>
+          <tr>
+            <th>Line</th>
+            <th>Pay</th>
+            <th>Trust</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lastScore.lines.map((line) => (
+            <tr key={line.id}>
+              <td>{line.label}</td>
+              <td>{signedNumber(line.money)}</td>
+              <td>{line.trust === 0 ? '0' : signedNumber(line.trust)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>
+              ${money} · trust {trust}
+            </td>
+            <td>{signedNumber(lastScore.moneyDelta)}</td>
+            <td>{signedNumber(lastScore.trustDelta)}</td>
+          </tr>
+        </tfoot>
+      </table>
 
-      <div className="stub-panel">
-        <p className="stub-label">Charge sheet</p>
-        <ul className="stub-list">
-          {CASE1.brief.claims.map((claim) => {
-            const mark = claimMarks[claim.id] ?? 'skip';
-            const truth = groundTruth.claims[claim.id];
-            return (
-              <li key={claim.id}>
-                {claim.label}: you {claimMarkLabel(mark)}
-                {truth ? ` · ${truth}` : ''}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </PlaceholderPanel>
+      <ul className="charge-results">
+        {CASE1.brief.claims.map((claim) => {
+          const mark = claimMarks[claim.id] ?? 'skip';
+          const truth = groundTruth.claims[claim.id];
+          let state: 'skip' | 'ok' | 'bad' = 'skip';
+          if (mark !== 'skip' && truth) {
+            state = mark === truth ? 'ok' : 'bad';
+          }
+          return (
+            <li key={claim.id} className={`charge-result charge-result--${state}`}>
+              <span>{claim.label}</span>
+              <span>
+                You {claimMarkLabel(mark)}
+                {truth ? ` · actual ${truth === 'true' ? 'True' : 'False'}` : ''}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

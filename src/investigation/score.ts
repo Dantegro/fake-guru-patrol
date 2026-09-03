@@ -1,5 +1,4 @@
 import { CASE1 } from '../case';
-import type { ClaimTruth } from '../case';
 
 export type BinaryVerdict = 'fake' | 'not-fake';
 export type ClaimMark = 'true' | 'false' | 'skip';
@@ -25,10 +24,6 @@ export type ScoreResult = {
   lines: ScoreLine[];
 };
 
-function addLine(lines: ScoreLine[], line: ScoreLine): void {
-  lines.push(line);
-}
-
 export function scoreFiling(
   verdict: BinaryVerdict,
   claimMarks: Record<string, ClaimMark>,
@@ -49,7 +44,7 @@ export function scoreFiling(
   if (!binaryCorrect) {
     if (verdict === 'not-fake' && truth.verdict === 'fake') {
       letScammerWalk = true;
-      addLine(lines, {
+      lines.push({
         id: 'let-walk',
         label: 'Let a scammer walk',
         money: -200,
@@ -57,7 +52,7 @@ export function scoreFiling(
       });
     } else {
       falseEnforcement = true;
-      addLine(lines, {
+      lines.push({
         id: 'false-enforcement',
         label: 'False enforcement',
         money: -600,
@@ -65,7 +60,7 @@ export function scoreFiling(
       });
     }
   } else {
-    addLine(lines, {
+    lines.push({
       id: 'binary-ok',
       label: 'Correct call',
       money: 200,
@@ -74,7 +69,7 @@ export function scoreFiling(
     const pinRatio = requiredPinned / CASE1.requiredPins.length;
     if (pinRatio < 0.8) {
       thinBoard = true;
-      addLine(lines, {
+      lines.push({
         id: 'thin-board',
         label: `Thin board (${requiredPinned}/${CASE1.requiredPins.length} pins)`,
         money: -80,
@@ -95,10 +90,9 @@ export function scoreFiling(
         if (expected === undefined) {
           throw new Error(`Missing ground truth for ${claim.id}`);
         }
-        const expectedMark: ClaimTruth = expected;
-        if (mark === expectedMark) {
+        if (mark === expected) {
           correctClaims += 1;
-          addLine(lines, {
+          lines.push({
             id: `claim-ok-${claim.id}`,
             label: `${claim.label}: right`,
             money: 20,
@@ -106,7 +100,7 @@ export function scoreFiling(
           });
         } else {
           wrongClaims += 1;
-          addLine(lines, {
+          lines.push({
             id: `claim-wrong-${claim.id}`,
             label: `${claim.label}: wrong`,
             money: -80,

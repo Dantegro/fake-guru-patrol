@@ -1,49 +1,87 @@
 import { Link } from 'react-router-dom';
 import { CASE1 } from '../case';
-import { PlaceholderPanel } from '../components/PlaceholderPanel';
+import { Avatar } from '../components/Avatar';
+import { FilingMeters } from '../components/FilingMeters';
 import { useInvestigation } from '../investigation/InvestigationContext';
 
 export function CaseFileScreen() {
-  const { requiredPinnedCount, pinThreshold, validLinkCount, canFile, filed } =
-    useInvestigation();
+  const { canFile, filed, isPinned } = useInvestigation();
+  const target = CASE1.accounts[0];
+
+  let seal: string;
+  if (filed) {
+    seal = 'Filed';
+  } else if (canFile) {
+    seal = 'Ready to file';
+  } else {
+    seal = 'Not ready';
+  }
 
   return (
-    <PlaceholderPanel
-      title="Case file"
-      subtitle={`${CASE1.meta.targetHandle} on ${CASE1.meta.platformName}`}
-    >
-      <div className="stub-panel">
-        <p>
-          {CASE1.meta.targetDisplayName} · {CASE1.meta.estimatedMinutes} min desk estimate
-        </p>
-        <p className="muted">
-          Board {requiredPinnedCount}/{pinThreshold} required pins · {validLinkCount}/
-          {CASE1.meta.filingGate.minimumContradictionLinks} contradiction link
-          {canFile ? ' · filing unlocked' : ''}
-          {filed ? ' · filed' : ''}
-        </p>
+    <section className="screen">
+      <article className="dossier">
+        <header className="dossier-head">
+          <Avatar name={target.displayName} seed={target.handle} size="lg" />
+          <div>
+            <h2 className="dossier-name">{CASE1.meta.targetDisplayName}</h2>
+            <p className="dossier-handle">{CASE1.meta.targetHandle}</p>
+          </div>
+          <span
+            className={canFile || filed ? 'dossier-seal dossier-seal--open' : 'dossier-seal'}
+            title={
+              filed
+                ? 'Recommendation already sent'
+                : canFile
+                  ? 'Pins and a contradiction link are in'
+                  : 'Need more pins and one contradiction link'
+            }
+          >
+            {seal}
+          </span>
+        </header>
 
-        <p className="stub-label">Claims from the brief</p>
-        <ul className="stub-list">
+        <div className="dossier-meters">
+          <FilingMeters />
+          <div>
+            <p className="stub-label">Pinned</p>
+            <div
+              className="pin-dots"
+              aria-label="Required evidence pins"
+            >
+              {CASE1.requiredPins.map((pin) => (
+                <span
+                  key={pin.id}
+                  className={isPinned(pin.id) ? 'pin-dot pin-dot--on' : 'pin-dot'}
+                  title={pin.label}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <p className="stub-label">Claims you will mark</p>
+        <ul className="claim-chips">
           {CASE1.brief.claims.map((claim) => (
             <li key={claim.id}>
-              <strong>{claim.label}</strong> — {claim.summary}
+              <span className="claim-chip" title={claim.summary}>
+                {claim.label}
+              </span>
             </li>
           ))}
         </ul>
 
         <div className="hub-actions">
           <Link className="button button--primary" to="/social">
-            Browse {CASE1.meta.platformName}
+            {CASE1.meta.platformName}
           </Link>
           <Link className="button" to="/board">
-            Evidence board
+            Board
           </Link>
           <Link className="button" to="/verdict">
             Verdict
           </Link>
         </div>
-      </div>
-    </PlaceholderPanel>
+      </article>
+    </section>
   );
 }

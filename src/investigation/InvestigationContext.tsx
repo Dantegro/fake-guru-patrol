@@ -11,6 +11,7 @@ import {
   CASE_START_CLOCK,
   canFileCase,
   countRequiredPinsPinned,
+  filingPinThreshold,
   findValidContradictionLink,
   skipClock,
   type GameDayTime,
@@ -104,9 +105,7 @@ export function InvestigationProvider({ children }: { children: ReactNode }) {
 
   const requiredPinnedCount = countRequiredPinsPinned(pinnedIds, CASE1);
   const validLinkCount = links.filter((link) => link.validLinkId !== null).length;
-  const pinThreshold = Math.ceil(
-    (CASE1.requiredPins.length * CASE1.meta.filingGate.requiredPinPercent) / 100,
-  );
+  const pinThreshold = filingPinThreshold(CASE1);
   const canFile = canFileCase(requiredPinnedCount, validLinkCount, CASE1);
 
   const isPinned = useCallback(

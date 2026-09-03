@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { CASE1 } from '../case';
 import { useInvestigation } from '../investigation/InvestigationContext';
-import { clampBoardPoint, pinDetail, pinLabel } from '../investigation/boardLayout';
+import { clampBoardPoint, pinDetail, pinImageSrc, pinLabel } from '../investigation/boardLayout';
 
 const DRAG_THRESHOLD = 6;
 const CARD_WIDTH_PCT = 26;
@@ -43,7 +43,7 @@ export function EvidenceBoard() {
       if (event.button !== 0) {
         return;
       }
-      if ((event.target as HTMLElement).closest('button[data-unpin]')) {
+      if (event.target instanceof HTMLElement && event.target.closest('button[data-unpin]')) {
         return;
       }
       const pos = pinPositions[pinId];
@@ -93,7 +93,10 @@ export function EvidenceBoard() {
         if (!drag || drag.moved || filedRef.current) {
           return;
         }
-        if ((upEvent.target as HTMLElement | null)?.closest?.('button[data-unpin]')) {
+        if (
+          upEvent.target instanceof HTMLElement &&
+          upEvent.target.closest('button[data-unpin]')
+        ) {
           return;
         }
         beginLinkRef.current(drag.pinId);
@@ -141,11 +144,14 @@ export function EvidenceBoard() {
       </svg>
 
       {pinnedIds.length === 0 ? (
-        <p className="board-empty">Pin captions and images on Chirp. They land here.</p>
+        <p className="board-empty">
+          Pin a post or photo on {CASE1.meta.platformName}. It lands here.
+        </p>
       ) : (
         pinnedIds.map((pinId) => {
           const pos = pinPositions[pinId] ?? { x: 4, y: 5 };
           const detail = pinDetail(pinId);
+          const thumb = pinImageSrc(pinId);
           const validHit = links.some(
             (link) =>
               link.validLinkId !== null && (link.pinA === pinId || link.pinB === pinId),
@@ -166,6 +172,7 @@ export function EvidenceBoard() {
               style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
               onPointerDown={(event) => onPointerDown(event, pinId)}
             >
+              {thumb ? <img className="board-card-thumb" src={thumb} alt="" /> : null}
               <p className="board-card-label">{pinLabel(pinId)}</p>
               {detail ? <p className="board-card-meta">{detail}</p> : null}
               <button
@@ -204,7 +211,7 @@ export function EvidenceBoard() {
             );
             return (
               <li key={link.id}>
-                {valid ? valid.label : 'Noted. Does not score.'}
+                {valid ? valid.label : 'Noted. Does not count.'}
               </li>
             );
           })}

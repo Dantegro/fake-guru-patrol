@@ -1,23 +1,17 @@
-import { CASE1 } from '../case';
 import { EvidenceBoard } from '../components/EvidenceBoard';
-import { PlaceholderPanel } from '../components/PlaceholderPanel';
+import { FilingMeters } from '../components/FilingMeters';
 import { useInvestigation } from '../investigation/InvestigationContext';
 
 export function EvidenceBoardScreen() {
-  const { validLinkCount, requiredPinnedCount, pinThreshold, linkingPinId } =
-    useInvestigation();
+  const { linkingPinId, pinnedIds } = useInvestigation();
 
   return (
-    <PlaceholderPanel
-      title="Evidence board"
-      subtitle="Drag pins. Click one, then another, to draw a link."
-    >
-      <p className="muted">
-        {requiredPinnedCount}/{pinThreshold} required pins · {validLinkCount}/
-        {CASE1.meta.filingGate.minimumContradictionLinks} contradiction
-        {linkingPinId ? ' · pick a second pin' : ''}
-      </p>
+    <section className="screen">
+      <FilingMeters showReady />
+      {linkingPinId || pinnedIds.length === 0 ? null : (
+        <p className="board-how">Drag a card to move it. Click two cards to draw a link.</p>
+      )}
       <EvidenceBoard />
-    </PlaceholderPanel>
+    </section>
   );
 }

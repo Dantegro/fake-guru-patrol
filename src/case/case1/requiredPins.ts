@@ -1,18 +1,17 @@
 import type { RequiredPin } from '../types';
 
-/** 12 required pins → 60% gate = 8 pins minimum. */
 export const CASE1_REQUIRED_PINS: RequiredPin[] = [
   {
     id: 'pin-brief-win-rate',
     label: '94% win rate claim',
-    description: 'Pin the boss brief line or Atlas marketing post stating ~94% wins.',
+    description: 'The 94% wins line, brief or Twitter/X.',
     surface: 'body',
     sourcePostId: 'ATLAS-03',
   },
   {
     id: 'pin-atlas-11-live-caption',
     label: 'Live session caption',
-    description: 'Atlas claims he just closed a live NY session with fresh profits.',
+    description: 'He says he just closed NY live with fresh profits.',
     surface: 'body',
     sourcePostId: 'ATLAS-11',
     contradictionGroup: 'timestamp',
@@ -20,7 +19,7 @@ export const CASE1_REQUIRED_PINS: RequiredPin[] = [
   {
     id: 'pin-atlas-11-image-meta',
     label: 'Screenshot capture info',
-    description: 'Image metadata shows the P&L capture predates the “live” post.',
+    description: 'Capture time on the P&L is older than the live post.',
     surface: 'image-meta',
     sourcePostId: 'ATLAS-11',
     contradictionGroup: 'timestamp',
@@ -28,7 +27,7 @@ export const CASE1_REQUIRED_PINS: RequiredPin[] = [
   {
     id: 'pin-atlas-04-older-pnl',
     label: 'Older P&L post',
-    description: 'Same profit figure/screenshot appeared weeks earlier.',
+    description: 'Same profit figure showed up weeks earlier.',
     surface: 'image',
     sourcePostId: 'ATLAS-04',
     contradictionGroup: 'timestamp',
@@ -36,15 +35,15 @@ export const CASE1_REQUIRED_PINS: RequiredPin[] = [
   {
     id: 'pin-atlas-09-pnl-image',
     label: 'Weekly P&L screenshot',
-    description: 'The green-week screenshot Atlas uses as proof.',
+    description: 'The green-week screenshot he uses as proof.',
     surface: 'image',
     sourcePostId: 'ATLAS-09',
     contradictionGroup: 'pnl-edit',
   },
   {
     id: 'pin-atlas-09-ui-artifact',
-    label: 'P&L caption (UI note)',
-    description: 'Caption calls out a UI mismatch on the profit column.',
+    label: 'P&L caption, UI glitch',
+    description: 'Caption mentions the profit column drawing twice.',
     surface: 'body',
     sourcePostId: 'ATLAS-09',
     contradictionGroup: 'pnl-edit',
@@ -52,7 +51,7 @@ export const CASE1_REQUIRED_PINS: RequiredPin[] = [
   {
     id: 'pin-atlas-07-yacht',
     label: 'Yacht photo on main',
-    description: 'Lifestyle flex post on @AtlasPips.',
+    description: 'Yacht shot on @AtlasPips.',
     surface: 'image',
     sourcePostId: 'ATLAS-07',
     contradictionGroup: 'shared-photo',
@@ -60,7 +59,7 @@ export const CASE1_REQUIRED_PINS: RequiredPin[] = [
   {
     id: 'pin-gulf-03-yacht',
     label: 'Yacht photo on @GulfstreamRoutine',
-    description: 'Matching yacht deck photo on the other account.',
+    description: 'Same yacht deck on the other account.',
     surface: 'image',
     sourcePostId: 'GULF-03',
     contradictionGroup: 'shared-photo',
@@ -68,29 +67,29 @@ export const CASE1_REQUIRED_PINS: RequiredPin[] = [
   {
     id: 'pin-gulf-05-first-person-slip',
     label: 'First-person reply from @GulfstreamRoutine',
-    description: 'Account replies in first person as if it is Marcus.',
+    description: 'Replies in first person like it is Marcus.',
     surface: 'body',
     sourcePostId: 'GULF-05',
     contradictionGroup: 'shared-photo',
   },
   {
     id: 'pin-atlas-15-webinar',
-    label: 'Webinar funnel post',
-    description: 'Free training pitch leading into paid course.',
+    label: 'Webinar pitch',
+    description: 'Free training pitch into the paid course.',
     surface: 'body',
     sourcePostId: 'ATLAS-15',
   },
   {
     id: 'pin-atlas-16-vip-price',
     label: 'VIP signals price',
-    description: 'Public $399/mo signals room pitch.',
+    description: '$399/mo signals room pitch.',
     surface: 'body',
     sourcePostId: 'ATLAS-16',
   },
   {
     id: 'pin-atlas-19-broker-denial',
     label: 'Broker kickback denial',
-    description: 'Atlas denies broker affiliate payments.',
+    description: 'He says he is not paid by a broker.',
     surface: 'body',
     sourcePostId: 'ATLAS-19',
   },

@@ -3,48 +3,44 @@ import type { BossBrief } from '../types';
 export const CASE1_BRIEF: BossBrief = {
   bossName: 'Director Cole',
   firmName: 'Keystone Integrity Group',
-  subject: 'Complaint bundle — @AtlasPips (Marcus Hale)',
-  body: `Contractor,
+  subject: '@AtlasPips (Marcus Hale)',
+  body: `Complaint stack. Webinar, $997 course, $399 VIP. He posts 94% like weather.
 
-We picked up a complaint bundle on Marcus Hale, posting as @AtlasPips on Chirp. He runs a free "Atlas Pip Mastery" webinar, sells a $997 course, and pushes a $399/month VIP signals room. Public posts lean hard on win-rate theater, lifestyle flex, and screenshots of green P&L weeks.
+Read the feed. File fake or not. Other accounts are your problem.
 
-Your job is not to arrest anyone. Read the public footprint, compare claims to evidence, and file a recommendation: fake guru or not. If we recommend action, downstream clients handle deplatforming, payout holds, and media — you just need a clean record.
-
-The brief lists headline claims below. The burner alt is not named here; if one exists, that's on you to find in the feed.
-
-— Cole`,
+Cole`,
   enforcementMeaning:
-    'Recommendation goes to platform trust teams and a payment processor partner. Outcomes are deplatforming, frozen affiliate payouts, and optional media exposure — all off-screen.',
+    'Goes to Twitter/X and a processor. They pull accounts. We do not.',
   claims: [
     {
       id: 'claim-94-win-rate',
       label: '94% win rate',
-      summary: 'Atlas publicly claims ~94% win rate on FX/BTC trades.',
+      summary: 'He says he is around 94% on FX and BTC.',
     },
     {
       id: 'claim-verified-live-results',
       label: 'Live verified results',
-      summary: 'Posts present P&L screenshots as live, current-session results.',
+      summary: 'The P&L shots are sold as live, this-session results.',
     },
     {
       id: 'claim-course-refund-guarantee',
       label: 'Course refund guarantee',
-      summary: 'Marketing implies the $997 course is effectively risk-free if the student is not profitable.',
+      summary: 'The $997 pitch reads like you get your money back if you stay red.',
     },
     {
       id: 'claim-independent-signals',
       label: 'Signals are independent',
-      summary: 'VIP signals are marketed as a separate product, not just a course upsell.',
+      summary: 'VIP is sold as its own product, not an upsell bolted onto the course.',
     },
     {
       id: 'claim-no-broker-kickbacks',
       label: 'No broker kickbacks',
-      summary: 'Atlas states he is not paid to promote any broker or prop firm.',
+      summary: 'He says nobody pays him to send deposits.',
     },
     {
       id: 'claim-solo-operator',
       label: 'Solo operator',
-      summary: 'Brand presents Marcus as a single trader, not a team or persona operation.',
+      summary: 'He talks like it is just him. No team, no other accounts.',
     },
   ],
 };

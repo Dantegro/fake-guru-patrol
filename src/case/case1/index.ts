@@ -18,23 +18,3 @@ export const CASE1: CaseDefinition = {
   validContradictionLinks: CASE1_CONTRADICTION_LINKS,
   groundTruth: CASE1_GROUND_TRUTH,
 };
-
-export function getFilingPinThreshold(caseDef: CaseDefinition): number {
-  const { requiredPinPercent } = caseDef.meta.filingGate;
-  return Math.ceil((caseDef.requiredPins.length * requiredPinPercent) / 100);
-}
-
-export function countUnfilledPosts(caseDef: CaseDefinition): number {
-  return caseDef.posts.filter((post) => post.body.trim().length === 0).length;
-}
-
-export {
-  CASE1_ACCOUNTS,
-  CASE1_BRIEF,
-  CASE1_CONTRADICTION_LINKS,
-  CASE1_GROUND_TRUTH,
-  CASE1_IMAGES,
-  CASE1_META,
-  CASE1_POSTS,
-  CASE1_REQUIRED_PINS,
-};

@@ -17,7 +17,7 @@ Tone: **serious job, funny world**. Satire as mean as real-life guru culture; pu
 - **What you can “punish”:** You do **not** arrest or fine anyone. You file a recommendation (`Fake guru` / `Not a fake guru`). The firm (and off-screen clients: platforms, processors, media) acts on it. In-world consequences are deplatforming, frozen payouts, lawsuits — flavor, not a sim.
 - **Later (not MVP):** third outcome — loud, reckless, not criminal.
 
-All people, firms, platforms, brokers, and regulators in the game are **invented**. Hard no: real broker names, real regulators, real influencers.
+**Names (not a hard ban on every real word):** Invent the people, gurus, firms, brokers, and regulators. Do not cast a real influencer, broker, or agency as a character. Real public platforms are allowed when the real name is clearer than a fake one and we are not claiming they endorse the game or that a case account is a real person. Case 1 uses **Twitter/X** as the social surface because that is where this scene actually lives; a made-up "Chirp" clone made players stop and decode branding instead of reading posts. Still invent every person and every brokerage.
 
 **Disclaimer (player-facing):** Short boot/credits line: this is fiction and satire; it is not financial, legal, or enforcement advice; do not copy investigations onto real people. No extra legal UI.
 
@@ -38,7 +38,7 @@ Phaser may return later for a cartoon office vignette. It is not on the MVP crit
 1. Arrive at the office hub (static/simple).
 2. Read the boss report (mission, named guru, headline claims, what “enforcement” would mean).
 3. Open the case file (empty board + listed public claims).
-4. Browse the fake internet: one fictional social app (X/Twitter-like), main profile (~20 posts) plus a **burner alt** on the same app (lifestyle / “not me” account).
+4. Browse Twitter/X: main profile (~20 posts) plus a **burner alt** on the same app (lifestyle / “not me” account).
 5. Pin quotes, images, timestamps to the evidence board; **draw links** between pins that contradict.
 6. Advance or skip **game-day time** so scheduled posts appear.
 7. When the board is ≥ **60% complete** (see §6), file: binary verdict + charge sheet (which claims you say are false, with pinned support).
@@ -63,8 +63,8 @@ The player should feel they are **reading and comparing**, not following glowing
 **Surfaces (MVP max):**
 
 - Boss brief + case file
-- One fake social app: main profile + feed
-- Burner alt on the same app (same photo; fewer posts, enough to compare)
+- Twitter/X: main profile + feed
+- Burner alt on Twitter/X (same photo; fewer posts, enough to compare)
 - Evidence board (pins + links)
 - Verdict + charge sheet + boss debrief
 
@@ -106,7 +106,7 @@ First unlock: **archive of deleted posts**. Then harder cases and other tools. B
 
 ## 10. Out of scope for MVP
 
-Sprite-heavy office, upgrades shop, multiple cases, claim-tagging board, undercover “buy the signals,” real-world brands, mobile, Phaser gameplay, Unity/Unreal.
+Sprite-heavy office, upgrades shop, multiple cases, claim-tagging board, undercover “buy the signals,” licensed product logos as set dressing, mobile, Phaser gameplay, Unity/Unreal. Twitter/X as the named social app is in scope (see §2).
 
 ## 11. Success (what “the loop is proven” means)
 

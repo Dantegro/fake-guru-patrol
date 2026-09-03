@@ -1,6 +1,6 @@
 import { CASE1, formatGameTime, isPostVisible } from '../case';
+import { Avatar } from '../components/Avatar';
 import { ChirpPost, sortFeed } from '../components/ChirpPost';
-import { PlaceholderPanel } from '../components/PlaceholderPanel';
 import { useInvestigation } from '../investigation/InvestigationContext';
 
 export function SocialFeedScreen() {
@@ -21,27 +21,20 @@ export function SocialFeedScreen() {
   const nextSkipLabel = CASE1.posts.some(
     (post) => post.appearsAt && !isPostVisible(post, clock),
   )
-    ? 'Skip to next post'
-    : 'Skip one hour';
+    ? 'Next post'
+    : 'Skip 1 hour';
 
   return (
-    <PlaceholderPanel
-      title={CASE1.meta.platformName}
-      subtitle={`${account.handle} · ${account.followerCount.toLocaleString()} followers`}
-    >
-      <div className="feed-toolbar">
-        <p className="clock-readout">
-          Desk clock · {formatGameTime(clock)}
-        </p>
-        <button
-          type="button"
-          className="button"
-          disabled={filed}
-          onClick={skipToNext}
-        >
-          {nextSkipLabel}
-        </button>
-      </div>
+    <section className="x-app">
+      <header className="x-toolbar">
+        <p className="x-brand">{CASE1.meta.platformName}</p>
+        <div className="x-clock">
+          <p className="clock-readout">{formatGameTime(clock)}</p>
+          <button type="button" className="button" disabled={filed} onClick={skipToNext}>
+            {nextSkipLabel}
+          </button>
+        </div>
+      </header>
 
       <div className="account-tabs" role="tablist" aria-label="Profiles">
         {CASE1.accounts
@@ -64,9 +57,29 @@ export function SocialFeedScreen() {
           ))}
       </div>
 
-      <section className="chirp-profile stub-panel">
-        <h3 className="chirp-profile-name">{account.displayName}</h3>
-        <p className="muted">{account.bio}</p>
+      <section className="x-profile">
+        <div
+          className={account.isBurnerAlt ? 'x-banner x-banner--alt' : 'x-banner'}
+          aria-hidden="true"
+        />
+        <div className="x-profile-row">
+          <Avatar name={account.displayName} seed={account.handle} size="lg" />
+          <div className="x-profile-copy">
+            <h2 className="chirp-profile-name">{account.displayName}</h2>
+            <p className="chirp-at">{account.handle}</p>
+          </div>
+        </div>
+        <p className="x-bio">{account.bio}</p>
+        <dl className="x-stats">
+          <div>
+            <dt>Followers</dt>
+            <dd>{account.followerCount.toLocaleString()}</dd>
+          </div>
+          <div>
+            <dt>Posts</dt>
+            <dd>{feed.length}</dd>
+          </div>
+        </dl>
       </section>
 
       <div className="chirp-feed">
@@ -74,6 +87,6 @@ export function SocialFeedScreen() {
           <ChirpPost key={post.id} post={post} />
         ))}
       </div>
-    </PlaceholderPanel>
+    </section>
   );
 }

@@ -20,16 +20,19 @@ export function findValidContradictionLink(
   );
 }
 
+export function filingPinThreshold(caseDef: CaseDefinition): number {
+  return Math.ceil(
+    (caseDef.requiredPins.length * caseDef.meta.filingGate.requiredPinPercent) / 100,
+  );
+}
+
 export function canFileCase(
   requiredPinned: number,
   validLinkCount: number,
   caseDef: CaseDefinition,
 ): boolean {
-  const pinThreshold = Math.ceil(
-    (caseDef.requiredPins.length * caseDef.meta.filingGate.requiredPinPercent) / 100,
-  );
   return (
-    requiredPinned >= pinThreshold &&
+    requiredPinned >= filingPinThreshold(caseDef) &&
     validLinkCount >= caseDef.meta.filingGate.minimumContradictionLinks
   );
 }
